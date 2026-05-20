@@ -24,7 +24,7 @@ interface InterviewModel {
   suggestions: string[];
 }
 
-export default function SimulationsPage() {
+export default function Simulations() {
   // Phase management: "SETUP" | "LOADING" | "ACTIVE" | "HINT" | "COMPLETED"
   const [phase, setPhase] = useState<"SETUP" | "LOADING" | "ACTIVE" | "HINT" | "COMPLETED">("SETUP");
   const [domain, setDomain] = useState("");
@@ -127,7 +127,7 @@ export default function SimulationsPage() {
   // 1. SETUP PHASE RENDER
   if (phase === "SETUP") {
     return (
-      <div className="max-w-container-max mx-auto p-4 md:p-margin-desktop">
+      <div className="max-w-container-max mx-auto p-4 md:p-margin-desktop flex-1">
         <div className="mb-stack-lg">
           <h1 className="font-display-lg text-4xl md:text-display-lg mb-2">Neural Simulation</h1>
           <p className="font-body-lg text-body-lg text-on-surface-variant max-w-xl">
@@ -185,7 +185,7 @@ export default function SimulationsPage() {
   // 2. LOADING SPIN STAGES
   if (phase === "LOADING" || submitting) {
     return (
-      <div className="min-h-[calc(100vh-80px)] flex items-center justify-center bg-[#0B0B0C]">
+      <div className="min-h-[calc(100vh-80px)] flex items-center justify-center bg-[#0B0B0C] flex-1">
         <div className="flex flex-col items-center gap-4 text-center">
           <div className="w-12 h-12 rounded-full border-t-2 border-primary border-r-2 border-r-transparent animate-spin"></div>
           <div className="font-label-sm text-xs text-primary uppercase tracking-widest animate-pulse">
@@ -203,7 +203,7 @@ export default function SimulationsPage() {
     const currentQA = interview.qaList[qIndex];
 
     return (
-      <div className="max-w-container-max mx-auto p-4 md:p-margin-desktop">
+      <div className="max-w-container-max mx-auto p-4 md:p-margin-desktop flex-1">
         {/* Active Header */}
         <div className="mb-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-outline-variant/10 pb-6">
           <div>
@@ -279,7 +279,7 @@ export default function SimulationsPage() {
     const prevQA = interview.qaList[prevIndex];
 
     return (
-      <div className="max-w-container-max mx-auto p-4 md:p-margin-desktop">
+      <div className="max-w-container-max mx-auto p-4 md:p-margin-desktop flex-1">
         <div className="mb-stack-lg">
           <h1 className="font-display-lg text-4xl mb-2 text-on-surface">Neural Feedback</h1>
           <p className="font-body-lg text-body-lg text-on-surface-variant">
@@ -327,7 +327,7 @@ export default function SimulationsPage() {
   // 5. COMPLETED FINAL REPORT RENDER
   if (phase === "COMPLETED" && interview) {
     return (
-      <div className="max-w-container-max mx-auto p-4 md:p-margin-desktop">
+      <div className="max-w-container-max mx-auto p-4 md:p-margin-desktop flex-1">
         {/* Scorecard Header */}
         <div className="mb-stack-lg flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div>
@@ -344,7 +344,7 @@ export default function SimulationsPage() {
           </button>
         </div>
 
-        {/* Evaluation Bento */}
+        {/* Bento Grid */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-gutter">
           {/* Radial score gauge */}
           <div className="md:col-span-4 glass-panel rounded-xl p-stack-md flex flex-col items-center justify-between text-center bordeaux-glow min-h-[350px]">

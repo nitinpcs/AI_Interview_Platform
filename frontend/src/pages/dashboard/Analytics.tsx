@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import ApiService from "@/services/api";
-import Link from "next/link";
+import { Link } from "react-router-dom";
 
 interface QuestionAnswer {
   question: string;
@@ -25,7 +25,7 @@ interface InterviewRecord {
   createdAt?: string;
 }
 
-export default function AnalyticsPage() {
+export default function Analytics() {
   const [history, setHistory] = useState<InterviewRecord[]>([]);
   const [loading, setLoading] = useState(true);
   const [expandedId, setExpandedId] = useState<string | null>(null);
@@ -52,7 +52,7 @@ export default function AnalyticsPage() {
 
   if (loading) {
     return (
-      <div className="min-h-[calc(100vh-80px)] flex items-center justify-center bg-[#0B0B0C]">
+      <div className="min-h-[calc(100vh-80px)] flex items-center justify-center bg-[#0B0B0C] flex-1">
         <div className="flex flex-col items-center gap-4">
           <div className="w-12 h-12 rounded-full border-t-2 border-primary border-r-2 border-r-transparent animate-spin"></div>
           <p className="font-button text-label-sm uppercase tracking-widest text-on-surface-variant animate-pulse">
@@ -64,7 +64,7 @@ export default function AnalyticsPage() {
   }
 
   return (
-    <div className="max-w-container-max mx-auto p-4 md:p-margin-desktop">
+    <div className="max-w-container-max mx-auto p-4 md:p-margin-desktop flex-1">
       {/* Page Header */}
       <div className="mb-stack-lg flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div>
@@ -95,7 +95,7 @@ export default function AnalyticsPage() {
             </p>
           </div>
           <Link
-            href="/dashboard/simulations"
+            to="/dashboard/simulations"
             className="inline-block bg-primary-container text-on-primary px-8 py-3 rounded-full font-button text-button hover:bg-secondary-container transition-all cursor-pointer"
           >
             Launch Neural Link

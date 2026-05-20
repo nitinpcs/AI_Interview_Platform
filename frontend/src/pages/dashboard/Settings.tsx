@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import { useAuth } from "@/context/AuthContext";
 import ApiService from "@/services/api";
 
-export default function SettingsPage() {
+export default function Settings() {
   const { user, refreshProfile } = useAuth();
   
   // Name state
@@ -52,7 +52,7 @@ export default function SettingsPage() {
       });
       setOldPassword("");
       setNewPassword("");
-      setPassSuccess("Your passphrase has been updated successfully.");
+      passSuccess && setPassSuccess("Your passphrase has been updated successfully.");
     } catch (err: any) {
       console.error(err);
       setPassError(err.message || "Failed to alter passphrase. Verify old credentials.");
@@ -62,7 +62,7 @@ export default function SettingsPage() {
   };
 
   return (
-    <div className="max-w-container-max mx-auto p-4 md:p-margin-desktop">
+    <div className="max-w-container-max mx-auto p-4 md:p-margin-desktop flex-1">
       {/* Page Header */}
       <div className="mb-stack-lg">
         <h1 className="font-display-lg text-4xl md:text-display-lg mb-2">Settings</h1>

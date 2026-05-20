@@ -14,7 +14,7 @@ interface InterviewRecord {
   suggestions: string[];
 }
 
-export default function DashboardOverviewPage() {
+export default function Overview() {
   const { user } = useAuth();
   const [interviews, setInterviews] = useState<InterviewRecord[]>([]);
   const [gaugeVal, setGaugeVal] = useState(0);
@@ -48,9 +48,6 @@ export default function DashboardOverviewPage() {
   const completedInterviews = interviews.filter((i) => i.completed);
   const totalScore = completedInterviews.reduce((acc, curr) => acc + curr.averageScore, 0);
   const avgScore = completedInterviews.length > 0 ? totalScore / completedInterviews.length : 8.0;
-
-  // Real skills pill list from parsed resume
-  const hasSkills = user?.skills && user.skills.length > 0;
 
   // Determine dynamic stats metrics
   const decisionAccuracy = completedInterviews.length > 0
@@ -113,7 +110,7 @@ export default function DashboardOverviewPage() {
       ];
 
   return (
-    <div className="max-w-container-max mx-auto p-4 md:p-margin-desktop">
+    <div className="max-w-container-max mx-auto p-4 md:p-margin-desktop flex-1">
       {/* Page Header */}
       <div className="mb-stack-lg flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div>

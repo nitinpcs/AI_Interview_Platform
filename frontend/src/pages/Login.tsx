@@ -1,13 +1,12 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useAuth } from "@/context/AuthContext";
-import { useRouter } from "next/navigation";
-import Link from "next/link";
+import { useNavigate, Link } from "react-router-dom";
 
-export default function LoginPage() {
+export default function Login() {
   const { login, user } = useAuth();
-  const router = useRouter();
+  const navigate = useNavigate();
   
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -15,11 +14,11 @@ export default function LoginPage() {
   const [error, setError] = useState<string | null>(null);
 
   // Redirect if already logged in
-  React.useEffect(() => {
+  useEffect(() => {
     if (user) {
-      router.push("/dashboard");
+      navigate("/dashboard");
     }
-  }, [user, router]);
+  }, [user, navigate]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -28,7 +27,7 @@ export default function LoginPage() {
 
     try {
       await login(email, password);
-      router.push("/dashboard");
+      navigate("/dashboard");
     } catch (err: any) {
       console.error(err);
       setError(err.message || "Invalid credentials. Please verify your details.");
@@ -38,7 +37,7 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen relative flex items-center justify-center p-4 bg-[#0B0B0C] overflow-hidden">
+    <div className="min-h-screen relative flex items-center justify-center p-4 bg-[#0B0B0C] overflow-hidden flex-1">
       {/* Background Cinematic Glows */}
       <div className="absolute top-1/4 left-1/4 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full bg-[#7A1F3D]/10 blur-[120px] pointer-events-none"></div>
       <div className="absolute bottom-1/4 right-1/4 translate-x-1/2 translate-y-1/2 w-[500px] h-[500px] rounded-full bg-secondary-container/5 blur-[120px] pointer-events-none"></div>
@@ -76,7 +75,7 @@ export default function LoginPage() {
               <label className="font-label-sm text-xs text-on-surface-variant uppercase tracking-wider">
                 Passphrase
               </label>
-              <Link href="/forgot-password" className="text-xs text-primary hover:underline font-label-sm">
+              <Link to="/forgot-password" className="text-xs text-primary hover:underline font-label-sm">
                 Forgot link?
               </Link>
             </div>
@@ -112,7 +111,7 @@ export default function LoginPage() {
         <div className="mt-8 text-center border-t border-outline-variant/10 pt-6">
           <p className="text-xs text-on-surface-variant">
             New applicant?{" "}
-            <Link href="/register" className="text-primary hover:underline font-bold ml-1">
+            <Link to="/register" className="text-primary hover:underline font-bold ml-1">
               Apply for Candidacy
             </Link>
           </p>

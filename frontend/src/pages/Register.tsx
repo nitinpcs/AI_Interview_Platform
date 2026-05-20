@@ -2,12 +2,11 @@
 
 import React, { useState } from "react";
 import { useAuth } from "@/context/AuthContext";
-import { useRouter } from "next/navigation";
-import Link from "next/link";
+import { useNavigate, Link } from "react-router-dom";
 
-export default function RegisterPage() {
+export default function Register() {
   const { register } = useAuth();
-  const router = useRouter();
+  const navigate = useNavigate();
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -23,7 +22,7 @@ export default function RegisterPage() {
     try {
       await register(name, email, password);
       // Success, proceed to OTP verification page
-      router.push(`/verify-otp?email=${encodeURIComponent(email)}`);
+      navigate(`/verify-otp?email=${encodeURIComponent(email)}`);
     } catch (err: any) {
       console.error(err);
       setError(err.message || "Failed to register candidate. Try again.");
@@ -33,7 +32,7 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="min-h-screen relative flex items-center justify-center p-4 bg-[#0B0B0C] overflow-hidden">
+    <div className="min-h-screen relative flex items-center justify-center p-4 bg-[#0B0B0C] overflow-hidden flex-1">
       {/* Background Cinematic Glows */}
       <div className="absolute top-1/4 left-1/4 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full bg-[#7A1F3D]/10 blur-[120px] pointer-events-none"></div>
       <div className="absolute bottom-1/4 right-1/4 translate-x-1/2 translate-y-1/2 w-[500px] h-[500px] rounded-full bg-secondary-container/5 blur-[120px] pointer-events-none"></div>
@@ -116,7 +115,7 @@ export default function RegisterPage() {
         <div className="mt-8 text-center border-t border-outline-variant/10 pt-6">
           <p className="text-xs text-on-surface-variant">
             Already verified?{" "}
-            <Link href="/login" className="text-primary hover:underline font-bold ml-1">
+            <Link to="/login" className="text-primary hover:underline font-bold ml-1">
               Access Console
             </Link>
           </p>

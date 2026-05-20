@@ -2,8 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { useAuth } from "@/context/AuthContext";
-import { useRouter, usePathname } from "next/navigation";
-import Link from "next/link";
+import { useNavigate, useLocation, Link, Outlet } from "react-router-dom";
 
 interface SidebarItem {
   name: string;
@@ -11,21 +10,18 @@ interface SidebarItem {
   icon: string;
 }
 
-export default function DashboardLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function DashboardLayout() {
   const { user, loading, logout } = useAuth();
-  const router = useRouter();
-  const pathname = usePathname();
+  const navigate = useNavigate();
+  const location = useLocation();
+  const pathname = location.pathname;
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     if (!loading && !user) {
-      router.push("/login");
+      navigate("/login");
     }
-  }, [user, loading, router]);
+  }, [user, loading, navigate]);
 
   if (loading) {
     return (
@@ -53,10 +49,10 @@ export default function DashboardLayout({
   ];
 
   return (
-    <div className="min-h-screen bg-[#0B0B0C] text-[#e5e2e3] flex flex-col font-body-md">
+    <div className="min-h-screen bg-[#0B0B0C] text-[#e5e2e3] flex flex-col font-body-md flex-1">
       {/* Top Navigation */}
       <header className="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-4 md:px-margin-desktop h-20 bg-surface/80 backdrop-blur-lg border-b border-outline-variant/10">
-        <Link href="/dashboard" className="font-display-lg text-2xl md:text-3xl text-on-surface tracking-tight font-semibold hover:opacity-90 transition-opacity">
+        <Link to="/dashboard" className="font-display-lg text-2xl md:text-3xl text-on-surface tracking-tight font-semibold hover:opacity-90 transition-opacity">
           AI Copilot
         </Link>
         <nav className="hidden md:flex gap-gutter">
@@ -66,7 +62,7 @@ export default function DashboardLayout({
                 ? "text-primary font-bold border-b-2 border-primary pb-1"
                 : "text-on-surface-variant hover:text-on-surface"
             }`}
-            href="/dashboard"
+            to="/dashboard"
           >
             Dashboard
           </Link>
@@ -76,7 +72,7 @@ export default function DashboardLayout({
                 ? "text-primary font-bold border-b-2 border-primary pb-1"
                 : "text-on-surface-variant hover:text-on-surface"
             }`}
-            href="/dashboard/simulations"
+            to="/dashboard/simulations"
           >
             Practice
           </Link>
@@ -86,7 +82,7 @@ export default function DashboardLayout({
                 ? "text-primary font-bold border-b-2 border-primary pb-1"
                 : "text-on-surface-variant hover:text-on-surface"
             }`}
-            href="/dashboard/analytics"
+            to="/dashboard/analytics"
           >
             Analytics
           </Link>
@@ -129,7 +125,7 @@ export default function DashboardLayout({
               return (
                 <Link
                   key={item.name}
-                  href={item.href}
+                  to={item.href}
                   className={`flex items-center gap-4 px-6 py-3 transition-all ${
                     active
                       ? "text-on-surface font-bold border-l-4 border-primary bg-primary-container/10"
@@ -170,7 +166,7 @@ export default function DashboardLayout({
                   return (
                     <Link
                       key={item.name}
-                      href={item.href}
+                      to={item.href}
                       onClick={() => setMobileMenuOpen(false)}
                       className={`flex items-center gap-4 px-6 py-3 transition-all ${
                         active
@@ -191,8 +187,10 @@ export default function DashboardLayout({
         )}
 
         {/* Page Content area */}
-        <main className="flex-1 lg:pl-64 min-h-[calc(100vh-80px)]">
-          {children}
+        <main className="flex-1 lg:pl-64 min-h-[calc(100vh-80px)] flex flex-col">
+          <div className="flex-grow">
+            <Outlet />
+          </div>
         </main>
       </div>
 
@@ -200,10 +198,10 @@ export default function DashboardLayout({
       <footer className="w-full lg:pl-64 py-stack-lg px-4 md:px-margin-desktop flex flex-col md:flex-row justify-between items-center gap-gutter bg-surface-container-lowest border-t border-outline-variant/10">
         <div className="font-headline-md text-lg text-on-surface font-semibold tracking-wider">AI COPILOT</div>
         <div className="flex gap-4 md:gap-8 flex-wrap justify-center">
-          <Link className="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy</Link>
-          <Link className="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors" href="#">Terms</Link>
-          <Link className="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors" href="#">API</Link>
-          <Link className="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors" href="#">Careers</Link>
+          <Link className="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors" to="#">Privacy</Link>
+          <Link className="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors" to="#">Terms</Link>
+          <Link className="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors" to="#">API</Link>
+          <Link className="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors" to="#">Careers</Link>
         </div>
         <div className="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant text-center">
           © 2026 AI COPILOT. DEFINING THE STANDARD.
